@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BIO — SANTIAGO PÉREZ 972</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- ===== SEO / social meta =====================================
+       Bio page. og:image is a PLACEHOLDER — swap the path once a
+       real share image exists (recommended 1200×630).
+       ============================================================= -->
+  <meta name="description" content="Santiago Pérez 972 — diseñador de marca y web y fotógrafo en Medellín, Colombia. Fundador de 972 Studio. Branding, diseño y desarrollo web y fotografía para marcas." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://972studioweb.com/bio.html" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Santiago Pérez 972" />
+  <meta property="og:title" content="BIO — Santiago Pérez 972" />
+  <meta property="og:description" content="Santiago Pérez 972 — diseñador de marca y web y fotógrafo en Medellín, Colombia. Fundador de 972 Studio. Branding, diseño y desarrollo web y fotografía para marcas." />
+  <meta property="og:url" content="https://972studioweb.com/bio.html" />
+  <meta property="og:image" content="https://972studioweb.com/assets/img/og-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BIO — Santiago Pérez 972" />
+  <meta name="twitter:description" content="Santiago Pérez 972 — diseñador de marca y web y fotógrafo en Medellín, Colombia. Fundador de 972 Studio. Branding, diseño y desarrollo web y fotografía para marcas." />
+  <meta name="twitter:image" content="https://972studioweb.com/assets/img/og-share.jpg" />
+
+  <!-- Structured data: Person. Helps search engines and AI crawlers
+       understand who this site is about. sameAs links the entity to
+       its verified social profiles. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Santiago Pérez",
+    "jobTitle": "Director",
+    "url": "https://972studioweb.com/",
+    "description": "Film director crafting cinematic creative and advertising films — elevating the everyday through intimate narrative and impressionist imagery. From the U.S., based in Los Angeles.",
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Los Angeles, California, United States"
+    },
+    "email": "santiagoparcila@gmail.com",
+    "sameAs": [
+      "https://instagram.com/7.20.91",
+      "https://wa.me/573502257796"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <style>
+    /* ===== Page wrapper (matches works.html grid spacing) ===== */
+    #bio-grid-wrap {
+      padding: 80px 20px 0;
+    }
+
+    .bio-eyebrow {
+      font-family: 'Courier New', monospace;
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin: 0 0 24px;
+    }
+
+    /* ===== Section 1 — Original intro layout: portrait+contact (left) | representation (right) ===== */
+    #bio-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 48px;
+      align-items: stretch;
+      padding-bottom: 96px;
+    }
+    .bio-intro-left {
+      display: grid;
+      grid-template-columns: 305px auto;
+      column-gap: 24px;
+      align-items: start;
+      row-gap: 24px;
+      min-height: 392px;
+    }
+    .bio-intro-right {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .bio-profile-section {
+      /* Push to the bottom of the right column. Because the intro grid
+         uses align-items: stretch and the left column is anchored at
+         360px by the photo, the right column matches that height — so
+         the section's bottom divider lands flush with the photo bottom
+         regardless of how many lines the text wraps to. */
+      margin-top: auto;
+      padding-top: 40px;
+    }
+    .bio-profile-section .tile-grid {
+      margin-bottom: 0;
+    }
+    .bio-profile-section .tile {
+      grid-template-columns: 60px 1fr;
+    }
+    .bio-profile-section .tile .tile-sub { display: none; }
+    .bio-portrait {
+      width: 305px;
+      height: 392px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Desktop: the representation list has grown taller than the 392px
+       portrait, so pin the portrait to its column's full height instead.
+       The column stretches to match the right column (align-items:
+       stretch on #bio-intro), so the image bottom lands exactly on the
+       divider under the Profile text — top-left corner unchanged. */
+    @media (min-width: 769px) {
+      .bio-intro-left { position: relative; }
+      .bio-portrait {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+      }
+      /* The absolutely-positioned portrait no longer occupies grid
+         column 1, so pin the contact block to column 2 explicitly. */
+      .bio-intro-left .bio-text { grid-column: 2; grid-row: 1; }
+    }
+    .bio-paragraph {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .03em;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .bio-cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bio-cell-stack a {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: .04em;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .12s;
+    }
+    .bio-cell-stack a:hover { color: rgba(255,255,255,0.95); }
+    .bio-cell-address {
+      font-family: 'Courier New', monospace;
+      font-size: 8px;
+      letter-spacing: .14em;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.22);
+      text-transform: uppercase;
+      margin-top: 24px;
+    }
+
+    .bio-rep { display: flex; flex-direction: column; gap: 6px; }
+    .bio-rep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: .5px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      padding: 0 8px;
+      margin: 0 -8px;
+      transition: background .12s;
+    }
+    .bio-rep-row:hover { background: rgba(255,255,255,0.03); }
+    .bio-rep-row span {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: .04em;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      transition: color .12s;
+    }
+    .bio-rep-row:hover span { color: rgba(255,255,255,0.95); }
+
+    /* Mobile-only contact rows — hidden at desktop widths so the
+       original cell-stack + address layout stays untouched. The mobile
+       media query below flips this and hides the cell-stack instead. */
+    .bio-contact-rows { display: none; }
+
+    /* ===== Tile sections (Awards, Press) — row layout with dividers ===== */
+    .tile-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 100px;
+      border-top: .5px solid rgba(255,255,255,0.08);
+    }
+    .tile {
+      display: grid;
+      /* Column 3 (the right-hand "sub" value) starts at exactly the
+         same x-position as the Representation column above it. The
+         intro grid is two 1fr columns with a 48px gap, so the right
+         column begins at 50% + 24px. Setting col 3's width to
+         calc(50% - 24px) makes it occupy from that point to the right
+         edge — perfectly aligned with Representation. */
+      grid-template-columns: 60px 1fr calc(50% - 24px);
+      column-gap: 24px;
+      align-items: baseline;
+      position: relative;
+      padding: 14px 8px;
+      margin: 0 -8px;
+      border-bottom: .5px solid rgba(255,255,255,0.08);
+      cursor: default;
+      transition: background .12s;
+    }
+    .tile[href] { cursor: pointer; text-decoration: none; }
+    a.tile:hover { background: rgba(255,255,255,0.03); }
+    .tile .tile-num {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+    }
+    .tile .tile-label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+    .tile .tile-sub {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+    a.tile:hover .tile-num   { color: rgba(255,255,255,0.85); }
+    a.tile:hover .tile-label { color: #fff; }
+    a.tile:hover .tile-sub   { color: rgba(255,255,255,0.75); }
+
+    /* Hover corner brackets — clickable tiles only */
+    .tile .bracket {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .tile .br-tl { top: -6px;    left: -6px;  border-top: 1px solid #fff;    border-left: 1px solid #fff; }
+    .tile .br-tr { top: -6px;    right: -6px; border-top: 1px solid #fff;    border-right: 1px solid #fff; }
+    .tile .br-bl { bottom: -6px; left: -6px;  border-bottom: 1px solid #fff; border-left: 1px solid #fff; }
+    .tile .br-br { bottom: -6px; right: -6px; border-bottom: 1px solid #fff; border-right: 1px solid #fff; }
+    a.tile:hover .bracket {
+      opacity: 1;
+      animation: bracket-pulse 2.4s ease-in-out infinite;
+    }
+    a.tile .br-tr { animation-delay: 0.15s; }
+    a.tile .br-bl { animation-delay: 0.30s; }
+    a.tile .br-br { animation-delay: 0.45s; }
+
+    /* ===== Footer (unchanged from works.html) ===== */
+    #idx-footer {
+      display: grid;
+      /* All four columns equal width, sized so the boundary between
+         col 2 and col 3 falls at exactly 50% of the row, with col 3
+         beginning at 50% + 24px (after the column-gap). This aligns
+         col 3 (PRESS) directly under the Press values column from the
+         awards/press grid above, which also starts at 50% + 24px. */
+      grid-template-columns: repeat(4, calc(25% - 12px));
+      gap: 0;
+      padding: 24px 0 48px;
+      margin: 58px 0 0;
+      border-top: .5px solid rgba(255,255,255,0.08);
+      column-gap: 24px;
+    }
+    #idx-footer > * { padding-right: 32px; }
+    #idx-footer > *:last-child { padding-right: 0; }
+    #idx-footer .foot-eyebrow {
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 18px;
+    }
+    #idx-footer .foot-stack { display: flex; flex-direction: column; gap: 6px; }
+    #idx-footer .foot-stack a {
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      line-height: 1.6;
+      transition: color .12s;
+    }
+    #idx-footer .foot-stack a:hover { color: rgba(255,255,255,0.95); }
+    #idx-footer .foot-address {
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+      line-height: 1.7;
+      margin-top: 24px;
+    }
+    #idx-footer .foot-rep { display: flex; flex-direction: column; gap: 6px; }
+    #idx-footer .foot-rep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      text-decoration: none;
+      padding: 0 8px;
+      margin: 0 -8px;
+      transition: background .12s;
+    }
+    #idx-footer .foot-rep-row:hover { background: rgba(255,255,255,0.03); }
+    #idx-footer .foot-rep-row span {
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      transition: color .12s;
+    }
+    #idx-footer .foot-rep-row:hover span { color: rgba(255,255,255,0.95); }
+    #idx-footer .foot-legal {
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+      line-height: 1.85;
+    }
+    #idx-footer .foot-legal a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .12s;
+    }
+    #idx-footer .foot-legal a:hover { color: rgba(255,255,255,0.95); }
+
+    #bottom-bar { display: none; }
+
+    /* ===== Responsive ===== */
+    /* At narrower widths the profile description wraps to 5+ lines and
+       would start overlapping the representation list above it. Stop
+       anchoring to the bottom and let the section flow normally — it
+       then expands downward past the photo instead of upward. */
+    @media (max-width: 950px) {
+      .bio-profile-section { margin-top: 32px; }
+      #bio-intro { align-items: start; }
+    }
+
+    @media (max-width: 768px) {
+      #bio-grid-wrap { padding: 140px 10px 0; }
+
+      /* ---- Mobile section spacing ----
+         Every visible section gap is 60px (Picture → Profile is the
+         exception — it's tighter so the profile reads as a portrait
+         caption). The script in this file reorders the DOM on mobile
+         only to:
+           Picture → Profile → Contact → Representation → Awards → Press
+         The selectors below cover every adjacent pair in that order. */
+      #bio-intro { display: block; padding-bottom: 0; }
+      .bio-intro-left { display: block; }
+      .bio-portrait { width: 70%; height: auto; aspect-ratio: 280 / 360; display: block; margin-left: auto; margin-right: auto; }
+
+      /* 1) Picture → Profile (Profile is moved into bio-intro-left by JS).
+         One text line of breathing room — the profile text reads as a
+         caption to the portrait above it. */
+      .bio-intro-left .bio-profile-section { margin-top: 60px; }
+      /* Hide the PROFILE eyebrow on mobile; the body text sits directly
+         under the portrait with no header. */
+      .bio-intro-left .bio-profile-section > .bio-eyebrow { display: none; }
+      /* 2) Profile → Contact (bio-text follows the moved Profile node) */
+      .bio-intro-left .bio-text { margin-top: 60px; }
+      /* 3) Contact → Representation (bio-intro-right contains Rep on mobile) */
+      .bio-intro-right { margin-top: 60px; margin-bottom: 60px; }
+      /* 4) Representation → Awards, 5) Awards → Press, 6) Press → (footer)
+         All driven by the .tile-grid bottom margin used across sections. */
+      .tile-grid { margin-bottom: 60px; }
+      .bio-profile-section .tile-grid { margin-bottom: 0; }
+      /* Strip any internal paragraph top-margin on profile so the gap
+         above it owns the whole space. */
+      .bio-text .bio-paragraph { max-width: 100%; margin-top: 0; }
+
+      /* Mobile-only contact list: swap the inline cell-stack + address
+         for two-column underlined rows that mirror the representation
+         block visually. Reuses bio-rep-row look so the two sections
+         feel consistent. */
+      .bio-intro-left .bio-cell-stack,
+      .bio-intro-left .bio-cell-address { display: none; }
+      .bio-contact-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .bio-contact-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: .5px solid rgba(255,255,255,0.08);
+        text-decoration: none;
+        padding: 0 8px;
+        margin: 0 -8px;
+        transition: background .12s;
+      }
+      .bio-contact-row:hover { background: rgba(255,255,255,0.03); }
+      .bio-contact-row span {
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+        letter-spacing: .04em;
+        line-height: 1.6;
+        color: rgba(255,255,255,0.55);
+        text-transform: uppercase;
+        transition: color .12s;
+      }
+      .bio-contact-row:hover span { color: rgba(255,255,255,0.95); }
+
+      .tile {
+        grid-template-columns: 40px 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 4px;
+        column-gap: 12px;
+        padding: 12px 6px;
+        margin: 0 -6px;
+      }
+      .tile .tile-num   { grid-column: 1; grid-row: 1 / span 2; }
+      .tile .tile-label { grid-column: 2; grid-row: 1; }
+      .tile .tile-sub   { grid-column: 2; grid-row: 2; }
+      /* Profile section uses its own 60px-num column on desktop. On
+         mobile we want its [B01] / body to align vertically with the
+         awards/press lists below, so match their 40px column. */
+      .bio-profile-section .tile {
+        grid-template-columns: 40px 1fr;
+      }
+      #idx-footer { display: none !important; }
+      #bottom-bar { display: flex; bottom: 20px; }
+    }
+  </style>
+</head>
+<body class="page-bio">
+
+  <!-- Background point cloud + frosted glass -->
+  <div id="pointcloud-bg"></div>
+  <div id="pointcloud-glass"></div>
+
+  <!-- Global nav -->
+  <div id="nav-mount"></div>
+
+  <!-- Page content -->
+  <div id="bio-grid-wrap">
+
+    <!-- ============= INTRO ============= -->
+    <div id="bio-intro">
+
+      <div class="bio-intro-left">
+        <img class="bio-portrait" src="assets/img/santiago.jpg" alt="Santiago Pérez" />
+        <div class="bio-text">
+          <div class="bio-eyebrow">Contacto</div>
+          <div class="bio-cell-stack">
+            <a href="mailto:santiagoparcila@gmail.com">santiagoparcila@gmail.com</a>
+            <a href="https://wa.me/573502257796" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://instagram.com/7.20.91" target="_blank" rel="noopener">Instagram</a>
+            <a href="#" data-todo="site-url">972 Studio</a>
+          </div>
+          <div class="bio-cell-address">Medellín<br>Colombia</div>
+
+          <div class="bio-contact-rows">
+            <a class="bio-contact-row" href="mailto:santiagoparcila@gmail.com"><span>Email</span><span>santiagoparcila@gmail.com</span></a>
+            <a class="bio-contact-row" href="https://wa.me/573502257796" target="_blank" rel="noopener"><span>WhatsApp</span><span>350 225 7796</span></a>
+            <a class="bio-contact-row" href="https://instagram.com/7.20.91" target="_blank" rel="noopener"><span>Instagram</span><span>7.20.91</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-intro-right">
+        <div class="bio-eyebrow">Servicios</div>
+        <div class="bio-rep">
+          <a class="bio-rep-row" href="#" data-todo><span>Branding</span><span>Diseño de marca</span></a>
+          <a class="bio-rep-row" href="#" data-todo><span>Web</span><span>Diseño y desarrollo</span></a>
+          <a class="bio-rep-row" href="#" data-todo><span>Fotografía</span><span>Producto / Editorial</span></a>
+          <a class="bio-rep-row" href="#" data-todo><span>Dirección de arte</span><span>Contenido</span></a>
+        </div>
+        <div class="bio-profile-section">
+          <div class="bio-eyebrow">Perfil</div>
+          <div class="tile-grid">
+            <div class="tile"><div class="tile-num">[B01]</div><div class="tile-label">SANTIAGO PÉREZ — DISEÑADOR DE MARCA Y WEB Y FOTÓGRAFO BASADO EN MEDELLÍN, COLOMBIA. FUNDADOR DE 972 STUDIO. CONSTRUYO IDENTIDADES Y SITIOS WEB PARA MARCAS DE MODA Y ESTILO DE VIDA, CON FOCO EN BRANDING, DISEÑO Y DESARROLLO WEB Y DIRECCIÓN DE FOTOGRAFÍA. CADA PROYECTO BUSCA ELEVAR LO COTIDIANO CON UNA ESTÉTICA LIMPIA Y CONTEMPORÁNEA.</div><div class="tile-sub"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============= CLIENTES ============= -->
+    <div class="bio-eyebrow">Clientes</div>
+    <div class="tile-grid">
+      <div class="tile"><div class="tile-num">[C01]</div><div class="tile-label">720</div><div class="tile-sub">Web / Fotografía</div></div>
+      <div class="tile"><div class="tile-num">[C02]</div><div class="tile-label">BRUNA</div><div class="tile-sub">Web</div></div>
+      <div class="tile"><div class="tile-num">[C03]</div><div class="tile-label">AGUACOCO</div><div class="tile-sub">Web</div></div>
+      <div class="tile"><div class="tile-num">[C04]</div><div class="tile-label">IA THE LABEL</div><div class="tile-sub">Web / Shopify</div></div>
+      <div class="tile"><div class="tile-num">[C05]</div><div class="tile-label">1*2U</div><div class="tile-sub">Web</div></div>
+      <div class="tile"><div class="tile-num">[C06]</div><div class="tile-label">TRECE</div><div class="tile-sub">Fotografía</div></div>
+      <div class="tile"><div class="tile-num">[C07]</div><div class="tile-label">FASHION ECOMMERCE</div><div class="tile-sub">Web / Shopify</div></div>
+    </div>
+
+    <!-- ============= FOOTER ============= -->
+    <div id="idx-footer">
+      <div class="foot-col">
+        <div class="foot-eyebrow">Contacto</div>
+        <div class="foot-stack">
+          <a href="mailto:santiagoparcila@gmail.com">santiagoparcila@gmail.com</a>
+          <a href="https://wa.me/573502257796" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/7.20.91" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" data-todo="site-url">972 Studio</a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <div class="foot-eyebrow">Ubicación</div>
+        <div class="foot-address">
+          Medellín, Colombia
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <div class="foot-eyebrow">Estudio</div>
+        <div class="foot-legal">
+          Santiago Pérez Own Design 972 Studio<br>
+          Brand &amp; Web Design / Photography<br>
+          &copy; 2026<br>
+          <a href="legal.html">Información legal</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- Bottom bar mount (shown on mobile only) -->
+  <div id="bottom-bar-mount"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/bottom-bar.js"></script>
+  <script>
+    // Inject corner brackets into clickable tiles only
+    document.querySelectorAll('a.tile').forEach(function (el) {
+      el.insertAdjacentHTML('beforeend',
+        '<span class="bracket br-tl"></span>' +
+        '<span class="bracket br-tr"></span>' +
+        '<span class="bracket br-bl"></span>' +
+        '<span class="bracket br-br"></span>'
+      );
+    });
+
+    // Mobile-only section reorder. Desktop layout (the two-column intro)
+    // stays exactly as authored; on viewports ≤ 768px we want the visual
+    // stacking order to be Picture → Profile → Contact → Representation
+    // → Awards → Press. To achieve that, move the Profile section node
+    // from bio-intro-right into bio-intro-left, placing it between the
+    // portrait and the bio-text (Contact) block.
+    //
+    // Reactive across the breakpoint: if the viewport crosses 768px in
+    // either direction (resize, devtools toggle, rotate), we put Profile
+    // back where it belongs. We remember the original parent + next
+    // sibling so we can restore exactly.
+    (function () {
+      var profile = document.querySelector('.bio-profile-section');
+      if (!profile) return;
+      var originalParent  = profile.parentNode;
+      var originalNext    = profile.nextSibling; // may be null
+      var introLeft       = document.querySelector('.bio-intro-left');
+      var bioText         = introLeft ? introLeft.querySelector('.bio-text') : null;
+      if (!introLeft || !bioText) return;
+
+      var mql = window.matchMedia('(max-width: 768px)');
+      function apply() {
+        if (mql.matches) {
+          // Mobile: profile goes before bio-text inside bio-intro-left.
+          if (profile.parentNode !== introLeft || profile.nextSibling !== bioText) {
+            introLeft.insertBefore(profile, bioText);
+          }
+        } else {
+          // Desktop: restore to original position.
+          if (profile.parentNode !== originalParent) {
+            originalParent.insertBefore(profile, originalNext);
+          }
+        }
+      }
+      apply();
+      // Older Safari uses addListener; modern uses addEventListener.
+      if (mql.addEventListener) mql.addEventListener('change', apply);
+      else if (mql.addListener) mql.addListener(apply);
+    })();
+
+    // Bio-page override: on desktop, show IDAHO/time; on mobile, show
+    // the three-link slate that matches the project pages.
+    (function () {
+      var bar = document.getElementById('bottom-bar');
+      if (!bar) return;
+      var left   = bar.querySelector('.bb-l');
+      var center = bar.querySelector('.bb-c');
+      var right  = bar.querySelector('.bb-r');
+
+      if (window.innerWidth <= 768) {
+        // Mobile: three-link layout — matches the project pages.
+        if (left)   left.innerHTML   = '<a href="legal.html">INFORMACIÓN LEGAL</a>';
+        if (center) center.innerHTML = '<span>SANTIAGO PÉREZ OWN DESIGN 972 STUDIO</span>';
+        if (right)  right.innerHTML  = '<a href="index.html">SANTIAGO PÉREZ 972</a>';
+        return;
+      }
+
+      // Desktop: original IDAHO + live time.
+      if (left)  left.textContent = 'MEDELLÍN, CO';
+      if (right) {
+        right.innerHTML = '<span id="bio-idaho-time">--:--:--</span>';
+        var el = document.getElementById('bio-idaho-time');
+        function tick() {
+          var fmt = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Bogota', hour12: false,
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          });
+          el.textContent = fmt.format(new Date());
+        }
+        tick();
+        setInterval(tick, 1000);
+      }
+    })();
+  </script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script>window.POINTCLOUD_MODE = 'background';</script>
+  <script src="assets/js/pointcloud.js"></script>
+</body>
+</html>
