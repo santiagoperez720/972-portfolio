@@ -1,309 +1,639 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SANTIAGO PÉREZ - WORK 972</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>972 Studio — Santiago Pérez, Shopify and email for fashion</title>
+<meta name="claude:search" content="Portfolio website proposal for a one-person studio from Medellín that builds Shopify stores and Klaviyo email for fashion and lifestyle brands. A giant wordmark beside a rotating point-cloud tower you can drag, a store index with a sticky phone preview, real emails scrolling in a square frame, large result figures and live city clocks. Green, cream and orange, all in Helvetica.">
+<meta name="description" content="Santiago Pérez builds Shopify stores and Klaviyo email for fashion and lifestyle brands, from Medellín, on US hours.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --green:#374715; --cream:#EFF3E1; --sage:#E2E7CD; --orange:#E47926; --lime:#CEE549;
+  --soft-on-cream:#56653a; --soft-on-green:#cdd3b0;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --t-mon:clamp(110px,min(21vw,calc((100svh - 330px)/1.9)),340px);
+  --t-xl:clamp(44px,6.2vw,96px);
+  --t-h:clamp(26px,2.4vw,34px);
+  --t-body:clamp(17px,1.25vw,19px);
+  --t-sm:15px;
+  --m:clamp(16px,2.2vw,32px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:var(--t-body);line-height:1.5;color:var(--green);background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+::selection{background:var(--lime);color:var(--green)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section,footer{position:relative}
 
-  <!-- ===== SEO / social meta ===================================
-       Home page meta. og:url and canonical use the live domain
-       https://972studioweb.com/. The og:image path below is a
-       PLACEHOLDER — swap assets/img/og-share.jpg for the real
-       share-image path once it's added (recommended 1200×630).
-       ============================================================ -->
-  <meta name="description" content="Santiago Pérez 972 — diseñador de marca y web y fotógrafo en Medellín, Colombia. Branding, diseño web y fotografía para marcas." />
-  <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://972studioweb.com/" />
+/* ---------- buttons: one shape, square ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--orange);color:var(--green);font-weight:700;font-size:18px;line-height:1;padding:20px 26px;border:0;cursor:pointer;transition:transform .25s var(--ease),background-color .25s}
+.btn:hover{background:var(--lime)}
+.btn:active{transform:scale(.97)}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.ul{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:2px;transition:text-decoration-color .3s}
+a.ul:hover{text-decoration-color:currentColor}
 
-  <!-- Open Graph (Facebook, LinkedIn, iMessage, etc.) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Santiago Pérez 972" />
-  <meta property="og:title" content="SANTIAGO PÉREZ 972 — WORK" />
-  <meta property="og:description" content="Santiago Pérez 972 — diseñador de marca y web y fotógrafo en Medellín, Colombia. Branding, diseño web y fotografía para marcas." />
-  <meta property="og:url" content="https://972studioweb.com/" />
-  <meta property="og:image" content="https://972studioweb.com/assets/img/og-share.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+/* ---------- hero ---------- */
+.hero{background:var(--green);color:var(--cream);height:100svh;min-height:620px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--m)}
+#tower{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#tower:active{cursor:grabbing}
+.hero nav{position:absolute;top:22px;right:var(--m);display:flex;gap:28px;font-size:var(--t-sm);z-index:3}
+.hero nav a{color:var(--cream)}
+.hero h1{position:absolute;inset:0 var(--m);display:grid;grid-template-rows:auto 1fr auto;font-weight:700;z-index:2;pointer-events:none}
+.hero .l{display:block;justify-self:start;clip-path:inset(0 -.5em);padding-top:.17em;font-size:var(--t-mon);line-height:.84;letter-spacing:-.065em;position:relative;z-index:2;pointer-events:auto;cursor:default}
+.hero .l>span{display:block;padding-bottom:.04em}
+.hero .l1{margin-top:clamp(10px,1.2vw,20px)}
+.hero .l2{grid-row:3;margin-bottom:clamp(8px,1.2vw,18px)}
+.hero .mid{grid-row:2;align-self:center;position:relative;z-index:2;max-width:36ch;margin-left:calc(var(--t-mon)*1.62)}
+.hero .mid p{font-size:clamp(19px,1.75vw,25px);line-height:1.35;margin-bottom:28px}
+.hero .cap{position:absolute;right:var(--m);top:64px;z-index:2;font-size:var(--t-sm);color:var(--soft-on-green);text-align:right;max-width:22ch;line-height:1.35}
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SANTIAGO PÉREZ 972 — WORK" />
-  <meta name="twitter:description" content="Santiago Pérez 972 — diseñador de marca y web y fotógrafo en Medellín, Colombia. Branding, diseño web y fotografía para marcas." />
-  <meta name="twitter:image" content="https://972studioweb.com/assets/img/og-share.jpg" />
+/* ---------- work: one case per store, driven by scroll ---------- */
+.work{padding:clamp(96px,11vw,180px) 0 clamp(40px,5vw,80px)}
+.work .head{padding:0 var(--m);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(24px,4vw,56px)}
+.work h2,.sec-h{font-size:var(--t-h);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:48px}
+.work .head h2{margin-bottom:0}
+.work .idx{font-size:var(--t-sm);color:var(--soft-on-cream);text-align:right;line-height:1.7}
+.work .idx a{color:var(--green)}
+.work .idx span{margin:0 .45em;color:var(--soft-on-cream)}
 
-  <link rel="stylesheet" href="assets/css/site.css" />
-  <style>
-    /* Tightened column widths: number / client / title / coordinates.
-       Column 3 (title) and column 4 (coordinates) pulled leftward to
-       close the previously wide horizontal gaps. The last column uses
-       max-content so it sizes to fit its text. The rows themselves are
-       inline-grid blocks whose widths would normally vary based on each
-       row's coordinate string length — to make every row's underline
-       match the longest row, we wrap the rows in an inline-block that
-       sizes to the widest row, then stretch each row to 100% of that. */
-    @media (min-width: 769px) {
-      #project-table {
-        display: inline-block; /* shrink-to-fit around widest row */
-      }
-      #project-table .work-row {
-        grid-template-columns: 70px 110px 200px max-content;
-        column-gap: 0;
-        width: 100%;        /* every row fills the widest row's width */
-        box-sizing: border-box;
-      }
-    }
+.case{position:relative;height:var(--len,240vh)}
+.case .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(28px,5vh,64px) var(--m);overflow:hidden}
+.case.flip .pin{grid-template-columns:minmax(0,7.8fr) minmax(0,4.2fr)}
+.case.flip .copy{order:2}
+.case .copy{max-width:34ch}
+.case .what{font-size:var(--t-sm);color:var(--soft-on-cream);margin:-6px 0 18px}
+.case h3{font-size:var(--t-xl);font-weight:700;letter-spacing:-.045em;line-height:.95;margin-bottom:18px}
+.case .job{font-size:var(--t-h);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px}
+.case .copy>p{font-size:var(--t-body);line-height:1.5;margin-bottom:22px}
+.case dl{display:grid;gap:14px;margin-bottom:24px}
+.case dl div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;padding-top:4px}
+.case dt{font-size:clamp(32px,3.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.case dd{font-size:var(--t-sm);line-height:1.4;color:var(--soft-on-cream)}
+.case .go{font-size:var(--t-sm);font-weight:700}
+.case .go span{display:inline-block;transition:transform .3s var(--ease)}
+.case .go:hover span{transform:translateX(5px)}
 
-    /* Row underline: a single line that spans the row but stops at the
-       right edge of the last cell's text, rather than extending across
-       the rest of the screen. We disable any underline coming from
-       site.css on .work-row itself, then add our own via ::after that
-       covers only the row's content width (because the row is now
-       width: max-content). */
-    #project-table .work-row {
-      border-bottom: none !important;
-      position: relative;
-    }
-    #project-table .work-row::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background: currentColor;
-      opacity: 0.35;
-      pointer-events: none;
-    }
+/* the stage: screens that pan as you scroll */
+.case .stage{position:relative;height:min(78svh,760px);transform:scale(calc(.92 + .08*var(--in,1)));opacity:calc(.25 + .75*var(--in,1));transition:transform .2s linear,opacity .2s linear}
+.scr{position:absolute;background:#fff;overflow:hidden}
+.scr .bar{height:28px;background:#e6e9d6;display:flex;align-items:center;justify-content:center;font-size:13px;color:#56653a;letter-spacing:.01em}
+.scr .vp{position:absolute;left:0;right:0;bottom:0;top:26px;overflow:hidden}
+.scr .vp img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
+.scr.desk{left:0;top:0;width:100%;height:100%}
+.scr.desk.part{width:84%}
+.scr.phone{right:0;bottom:0;width:clamp(150px,15vw,230px);aspect-ratio:390/800;border-radius:26px;border:7px solid #1d2108}
+.scr.phone .vp{top:0}
+.scr.phone.solo{right:auto;left:50%;top:50%;bottom:auto;width:auto;height:100%;transform:translate(-50%,-50%)}
+.scr.ghost{left:0;top:6%;width:78%;height:auto;aspect-ratio:16/10;opacity:.55}
+.scr.ghost .vp img{position:static}
 
-    /* Project number column: monospaced bracketed index matching the
-       works-page slate style ([001], [002], etc). Slightly dimmer than
-       the client column so the eye still lands on the brand name first. */
-    .wc-num {
-      font-variant-numeric: tabular-nums;
-      opacity: 0.65;
-      letter-spacing: 0.04em;
-    }
+/* Agua Coco: the menu, state by state */
+.scr.desk .fade img{opacity:0;transition:opacity .5s;transform-origin:var(--o,50% 20%)}
+.scr.desk .fade img.on{opacity:1}
+.case .steps{display:flex;gap:18px;font-size:var(--t-sm);margin-bottom:22px;color:var(--soft-on-cream)}
+.case .steps b{color:var(--green)}
 
-    /* Coordinate display: inline on desktop, stacked on mobile (≤768px).
-       This prevents the second coordinate from awkwardly wrapping the unit
-       letter (N/E/W/S) onto a new line on narrow viewports.
-       Using flexbox here because text-align is being overridden by
-       site.css and even !important wasn't winning specificity. */
-    #project-table .work-row .wc-coord {
-      display: flex !important;
-      justify-content: flex-end !important;
-      align-items: center;
-      text-align: right !important;
-    }
-    .wc-coord .coord-lat,
-    .wc-coord .coord-lng { white-space: nowrap; }
-    .wc-coord .coord-lat { display: inline; }
-    .wc-coord .coord-lng { display: inline; }
-    .wc-coord .coord-sep { display: inline; }
+.case.dark{background:var(--green);color:var(--cream)}
+.case.dark .what,.case.dark dd{color:var(--soft-on-green)}
 
-    @media (max-width: 768px) {
-      .wc-coord .coord-lat,
-      .wc-coord .coord-lng { display: block; }
-      .wc-coord { text-align: right; }
+.case.dark .scr .bar{background:#2c3a10;border-color:#2c3a10;color:var(--soft-on-green)}
+.case.sage{background:var(--sage)}
 
-      .wc-coord .coord-sep { display: inline; }
+@media (max-width:900px){
+  .work .head{grid-template-columns:1fr}
+  .work .idx{text-align:left}
+  .case .copy{max-width:62ch}
+  .case dl{grid-template-columns:1fr 1fr;column-gap:24px}
+  .case dl div{grid-template-columns:1fr;gap:6px}
+  .case{height:auto}
+  .case .pin,.case.flip .pin{position:relative;height:auto;grid-template-columns:1fr;gap:28px;padding:56px var(--m)}
+  .case.flip .copy{order:0}
+  .case .stage{height:72svh;transform:none;opacity:1}
+  .scr.phone{width:38vw;max-width:190px}
+  .scr.desk.part{width:100%;height:78%}
+}
+@media (prefers-reduced-motion:reduce){
+  .case{height:auto}
+  .case .pin{position:relative;height:auto}
+  .case .stage{transform:none!important;opacity:1!important}
+  .scr .vp img{transform:none!important}
+}
 
-      /* Reapportion the mobile grid: the title column (col 3) needs more
-         room so "OBSESSED WITH IT" and "VICTOR WEMBANYAMA" fit on one
-         line. Steal from col 1 ([001]) and col 2 (client) which both
-         have plenty of headroom. Col 4 (coords) keeps its width. */
-      #project-table .work-row {
-        grid-template-columns: 0.45fr 0.75fr 1.4fr 1fr !important;
-      }
-    }
+/* ---------- showcase: email ---------- */
+.mail{background:var(--sage);display:grid;grid-template-columns:1fr 1fr;min-height:88svh}
+.mail .plate{padding:clamp(40px,5vw,72px) var(--m);display:flex;align-items:center}
+.mail .sq{width:100%;aspect-ratio:1;background:var(--cream);overflow:hidden;position:relative}
+.mail .sq img{position:absolute;left:50%;top:0;width:min(62%,420px);height:auto;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+.mail .sq img.on{opacity:1;animation:read 26s linear infinite alternate}
+@keyframes read{from{top:0;transform:translate(-50%,6%)}to{top:100%;transform:translate(-50%,-100%)}}
+.mail .txt{padding:clamp(40px,5vw,72px) var(--m);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:18px}
+.tabs button{font:inherit;background:none;border:0;color:var(--soft-on-cream);cursor:pointer;padding:6px 0;transition:color .25s}
+.tabs button:hover{color:var(--green)}
+.tabs button[aria-selected=true]{color:var(--green);font-weight:700}
+.mail h2{font-size:var(--t-h);line-height:1.02;letter-spacing:-.035em;max-width:14ch;margin-bottom:40px}
+.mail .txt p{max-width:38ch}
+.cells{display:grid;grid-template-columns:1fr 1fr}
+.cells a{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:700;font-size:18px;transition:background-color .25s,color .25s}
+.cells a:first-child{background:var(--green);color:var(--cream)}
+.cells a:first-child:hover{background:var(--orange);color:var(--green)}
+.cells a:last-child{background:#d2d9b8}
+.cells a:last-child:hover{background:var(--cream)}
 
-    /* =========================================================
-       Vignette: soft radial darkening at the canvas edges to
-       frame the point cloud and reduce the hard rectangular feel.
-       Non-interactive overlay, sits above the canvas but below UI.
-       ========================================================= */
-    #pc-vignette {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(0,0,0,0) 55%,
-        rgba(0,0,0,0.25) 90%,
-        rgba(0,0,0,0.50) 100%
-      );
-    }
+/* ---------- services poster ---------- */
+.svc{background:var(--green);color:var(--cream);padding:clamp(80px,9vw,140px) var(--m)}
+.svc .sec-h{color:var(--soft-on-green);font-weight:400}
+.svc ul{list-style:none}
+.svc li{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.svc li .w{font-size:clamp(72px,17vw,280px);font-weight:700;letter-spacing:-.06em;line-height:.9;transition:color .3s,transform .5s var(--ease)}
+.svc li .x{font-size:18px;line-height:1.4;text-align:right;color:var(--sage);max-width:32ch}
+.svc li+li{margin-top:clamp(24px,3vw,48px)}
+.svc li:hover .w{color:var(--lime);transform:translateX(.08em)}
 
-    /* =========================================================
-       Idle preview tile: small, low-opacity loop of the current
-       idle-cycle project. Appears after a few seconds of inactivity.
-       Establishes "film portfolio" context and pulls the eye toward
-       the project list.
+/* ---------- results ---------- */
+.res{background:var(--sage);padding:clamp(96px,11vw,180px) var(--m)}
+.res ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--m);row-gap:clamp(48px,6vw,88px)}
+.res li{display:flex;flex-direction:column;gap:14px}
+.res b{font-size:clamp(56px,7.4vw,120px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res li:first-child b{color:var(--orange)}
+.res span{font-size:var(--t-sm);max-width:26ch;line-height:1.4}
+/* ---------- about ---------- */
+.about{padding:clamp(110px,12vw,200px) var(--m)}
+.about .row{display:grid;grid-template-columns:calc(34vw - var(--m)) 1fr;column-gap:0}
+.about dl{display:grid;gap:20px;align-content:start;font-size:var(--t-sm);padding-right:24px}
+.about dt{color:var(--soft-on-cream)}
+.about dd{font-weight:700}
+.about .lede{font-size:clamp(19px,1.75vw,25px);line-height:1.35;letter-spacing:-.01em;max-width:54ch}
+.about .rec{margin-top:120px}
+.about .rec h3{font-size:var(--t-sm);font-weight:700}
+.about .lists{max-width:760px}
+.about .lists ul{columns:2;column-gap:64px}
+.about .lists li{break-inside:avoid}
+.about .lists ul{list-style:none;font-size:var(--t-sm)}
+.about .lists h3{margin-bottom:14px}
+.about .lists li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.about .lists li span:last-child{color:var(--soft-on-cream);text-align:right;font-variant-numeric:tabular-nums}
+.about .lists li b{font-weight:700;color:var(--green)}
 
-       Placement AND opacity are driven by JS (pointcloud.js): as the
-       idle cycle advances through projects, the tile hops between a
-       set of edge-hugging parking spots so it never camps on one
-       piece of UI and never covers the centre / point cloud. Its
-       opacity is animated per-frame to fade in as the camera zooms
-       toward the pulsing marker, hold while zoomed in, and fade out
-       as the camera zooms back — so no CSS transition here (that
-       would lag the per-frame updates).
-       ========================================================= */
-    #idle-preview {
-      position: fixed;
-      left: 15px;             /* JS overrides per parking spot */
-      bottom: 247px;          /* JS overrides per parking spot */
-      width: 280px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 2;
-    }
-    #idle-preview .ip-frame {
-      position: relative;
-      width: 100%;
-      height: 158px;
-      overflow: hidden;
-      background: #000;
-    }
-    #idle-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0.78;
-    }
-    /* Caption beneath the preview — the closest thing to a guiding label.
-       Reads as a film-strip slate, not a scroll prompt. The downward arrow
-       gently breathes to hint at the scroll mechanic. */
-    #idle-preview .ip-caption {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font: 500 10px/1 'Courier New', monospace;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.78);
-    }
-    #idle-preview .ip-caption .ip-label { opacity: 0.85; }
-    #idle-preview .ip-caption .ip-arrow {
-      display: inline-block;
-      animation: ip-arrow-bob 1.6s ease-in-out infinite;
-    }
-    @keyframes ip-arrow-bob {
-      0%, 100% { transform: translateY(0);   opacity: 0.55; }
-      50%      { transform: translateY(4px); opacity: 1.0;  }
-    }
-    /* Subtle bracket marks framing the preview, matching the existing
-       thumb-wrap brackets used on the focused-state thumbnail. */
-    #idle-preview .ip-bracket {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(255,255,255,0.7);
-      border-style: solid;
-      border-width: 0;
-    }
-    #idle-preview .ip-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
-    #idle-preview .ip-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
-    #idle-preview .ip-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
-    #idle-preview .ip-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+/* ---------- contact ---------- */
+.contact{background:var(--green);color:var(--cream)}
+.contact .sec-h{padding:clamp(80px,9vw,140px) var(--m) 32px;margin:0;color:var(--soft-on-green);font-weight:400}
+.contact .r{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:clamp(96px,10vw,150px);padding:0 var(--m) clamp(14px,1.6vw,24px);font-size:var(--t-xl);line-height:1;letter-spacing:-.04em}
+.contact .r:nth-child(even){background:#3e5019}
+.contact .r a{transition:color .25s}
+.contact .r a:hover{color:var(--lime)}
+.contact .mail-row{font-size:clamp(30px,5.2vw,82px);overflow-wrap:anywhere}
+.contact .r.go{background:var(--orange);color:var(--green)}
+.contact .go a.sq{width:.9em;height:.9em;display:inline-grid;place-items:center;background:var(--green);color:var(--orange);font-size:1em;transition:transform .3s var(--ease),background-color .25s}
+.contact .go a.sq:hover{transform:rotate(-45deg);background:var(--cream);color:var(--green)}
+.contact .go a.sq svg{width:45%;height:45%}
 
-    @media (max-width: 768px) {
-      /* On mobile, hide the idle preview — screen real estate is too tight
-         and the project list itself is already prominent. */
-      #idle-preview { display: none; }
-    }
-  </style>
+/* ---------- footer ---------- */
+footer{background:var(--cream);display:grid;grid-template-rows:auto clamp(120px,16vw,240px) auto;padding:40px var(--m) 22px}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--m);font-size:15px}
+footer .cols h2{font-size:15px;font-weight:700;margin-bottom:4px}
+footer .cols li{list-style:none;color:var(--soft-on-cream)}
+footer .cols a:hover{color:var(--green)}
+footer svg.wm{width:100%;height:auto;display:block;fill:var(--green)}
+footer .legal{font-size:15px;color:var(--soft-on-cream);margin-top:14px;display:flex;justify-content:space-between;gap:16px}
+
+/* ---------- motion ---------- */
+.js .l>span{transform:translateY(105%)}
+.js.ready .l>span{transform:none;transition:transform .8s var(--ease)}
+.js.ready .l2>span{transition-delay:.1s}
+.js .hero .mid,.js .hero .cap,.js .hero nav{opacity:0;transform:translateY(18px)}
+.js.ready .hero .mid,.js.ready .hero .cap,.js.ready .hero nav{opacity:1;transform:none;transition:opacity .8s .55s,transform .9s .55s var(--ease)}
+.js [data-r]{opacity:0;transform:translateY(26px)}
+.js [data-r].in{opacity:1;transform:none;transition:opacity .7s var(--d,0s),transform .9s var(--d,0s) var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  .js .l>span,.js .hero .mid,.js .hero .cap,.js .hero nav,.js [data-r]{transform:none!important;opacity:1!important;transition:none!important}
+  .mail .sq img.on{animation:none}
+  .work .stack img{transition:opacity .2s}
+}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:900px){
+  .hero .mid{margin-left:0;align-self:end;margin-bottom:28px}
+  .hero h1{grid-template-rows:auto auto 1fr}
+  .hero .l2{grid-row:2;margin-bottom:0}
+  .hero .cap{display:none}
+  .work .grid{grid-template-columns:1fr}
+  .work .frame{display:none}
+  .work .m-img{display:block;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%;margin-bottom:12px}
+  .work li{margin-bottom:40px}
+  .work li a{display:flex;flex-direction:column;gap:6px;color:var(--green);padding:0}
+  .work li .n{font-size:9.5vw;transform:none!important}
+  .work li .n::after{display:none}
+  .work li .d{font-size:15px;color:var(--soft-on-cream)}
+  .mail{grid-template-columns:1fr}
+  .mail .plate{padding-bottom:0}
+  .about .row{grid-template-columns:1fr}
+  .about .lede{order:-1;margin-bottom:40px;font-size:19px}
+  .about dl{grid-template-columns:1fr 1fr;padding:0}
+  .res ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .rec{margin-top:64px}
+  footer .cols{grid-template-columns:1fr 1fr;row-gap:32px}
+}
+@media (max-width:560px){
+  :root{--t-mon:clamp(80px,26vw,150px)}
+  .hero nav{gap:18px;top:18px}
+  .hero .l1{margin-top:44px}
+  .hero .cap{display:none}
+  .contact .r{font-size:9vw;min-height:84px}
+  .contact .mail-row{font-size:6.4vw}
+  .contact .clock{font-size:7.4vw}
+  .svc li{flex-direction:column;gap:6px;margin-bottom:22px}
+  .svc li .w{font-size:22vw}
+  .about .lists ul{columns:1}
+  .res b{font-size:clamp(44px,13vw,64px)}
+  .res ul{column-gap:20px}
+  .svc li .x{text-align:left}
+}
+</style>
 </head>
-<body class="page-home page-pointcloud">
+<body>
+<script>document.documentElement.classList.add('js')</script>
 
-  <!-- Vignette overlay: sits above the cloud canvas but below all UI -->
-  <div id="pc-vignette"></div>
+<header class="hero" id="top">
+  <canvas id="tower" aria-label="Torre Coltejer in Medellín drawn as a cloud of points. Drag to turn it." role="img"></canvas>
+  <nav aria-label="Main"><a class="ul" href="#work">Work</a><a class="ul" href="#services">Services</a><a class="ul" href="#results">Results</a><a class="ul" href="#about">About</a><a class="ul" href="#contact">Contact</a></nav>
+  <h1 aria-label="972 Studio"><span class="l l1"><span>972</span></span><span class="l l2"><span>Studio</span></span></h1>
+  <div class="mid">
+    <p>Santiago Pérez builds Shopify stores and Klaviyo email for fashion brands. From Medellín, on US hours.</p>
+    <a class="btn" href="mailto:marketing@nuevesietedos.com?subject=New%20project%20for%20972%20Studio">Start a project <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+  <p class="cap">Torre Coltejer, Medellín. 6°15′N 75°34′W. Drag it.</p>
+</header>
 
-  <!-- Idle preview tile: small off-centre loop of project 1, shown only
-       after a few seconds of inactivity on the home page. -->
-  <div id="idle-preview" aria-hidden="true">
-    <div class="ip-frame">
-      <img id="idle-preview-img" alt="" />
-      <span class="ip-bracket ip-tl"></span>
-      <span class="ip-bracket ip-tr"></span>
-      <span class="ip-bracket ip-bl"></span>
-      <span class="ip-bracket ip-br"></span>
-    </div>
-    <div class="ip-caption">
-      <span class="ip-label">Selected Works</span>
-      <span class="ip-arrow">↓</span>
-    </div>
+<main>
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="head">
+    <h2 id="work-h" data-r>Stores and email, 2026</h2>
+    <p class="idx" data-r style="--d:.06s"><a class="ul" href="#c-bruna">Bruna</a><span>·</span><a class="ul" href="#c-aguacoco">Agua Coco</a><span>·</span><a class="ul" href="#c-marchesia">Marchesia</a><span>·</span><a class="ul" href="#c-baru">Barú</a><span>·</span><a class="ul" href="#c-alizz">Alizz</a><span>·</span><a class="ul" href="#c-sanna">Sanna</a><span>·</span><a class="ul" href="#c-720">720</a></p>
   </div>
 
-  <!-- Nav and bottom-bar mount points; the JS injectors fill these in -->
-  <div id="nav-mount"></div>
+  <article class="case" id="c-bruna" style="--len:260vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>Bruna</h3>
+        <p class="what">Lingerie · Shopify and Klaviyo · 2026</p>
+        <p class="job">The homepage</p>
+        <p>Film first, then the categories, the iconic sets and the best sellers. The same hand runs the email program behind it: 94 campaigns this year.</p>
+        <dl>
+          <div><dt>34×</dt><dd>email ROAS in September, up from 12× in July</dd></div>
+        </dl>
+        <a class="go" href="https://brunalingerie.com" target="_blank" rel="noopener">brunalingerie.com <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scr desk part"><div class="bar">brunalingerie.com</div><div class="vp"><img src="img/cs-bruna-d.jpg" alt="" width="1200" height="2458" data-pan></div></div>
+        <div class="scr phone"><div class="vp"><img src="img/cs-bruna-m.jpg" alt="" width="520" height="3600" data-pan="1.15"></div></div>
+      </div>
+    </div>
+  </article>
 
-  <!-- Top-center: scene identifier -->
-  <div id="site-loc">
-    <div class="loc-name">Torre Coltejer — Medellín</div>
-    <div>6.2476° N&nbsp;&nbsp;75.5658° W</div>
+  <article class="case flip sage" id="c-aguacoco" style="--len:260vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>Agua Coco</h3>
+        <p class="what">Swimwear · Web master, two stores · 2026</p>
+        <p class="job">The menu</p>
+        <p>A mega menu where every category opens with its own campaign image, so the menu sells the drop. Sundara went live on the Colombian and the international store at once.</p>
+        <p class="steps" aria-hidden="true"><b data-step="0">Collections</b><span data-step="1">Swimwear</span><span data-step="2">Beachwear</span></p>
+        <dl>
+          <div><dt>62</dt><dd>products in the Sundara drop, live on two stores</dd></div>
+        </dl>
+        <a class="go" href="https://aguacoco.com.co" target="_blank" rel="noopener">aguacoco.com.co <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true" style="height:auto;aspect-ratio:1440/926">
+        <div class="scr desk"><div class="bar">aguacoco.com.co</div><div class="vp fade" data-fade>
+          <img class="on" src="img/cs-ac-col.jpg" alt="" width="1400" height="875" style="--o:22% 10%">
+          <img src="img/cs-ac-swim.jpg" alt="" width="1400" height="875" style="--o:45% 25%">
+          <img src="img/cs-ac-beach.jpg" alt="" width="1400" height="875" style="--o:50% 30%">
+        </div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="c-marchesia" style="--len:250vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>Marchesia</h3>
+        <p class="what">Handmade womenswear · Shopify · 2026</p>
+        <p class="job">A homepage with a slower pace</p>
+        <p>The film, then four doors into the store: dresses, sets, jumpsuits, corsets. Then one piece at a time, the Venus Dress from The Last Affair, and the full collection below.</p>
+        <dl>
+          <div><dt>137</dt><dd>prices set for Black Days, and back after</dd></div>
+        </dl>
+        <a class="go" href="https://www.marchesia.com" target="_blank" rel="noopener">marchesia.com <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scr desk"><div class="bar">marchesia.com</div><div class="vp"><img src="img/cs-marchesia-d.jpg" alt="" width="1200" height="2083" data-pan></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case flip sage" id="c-baru" style="--len:260vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>Barú</h3>
+        <p class="what">Swimwear · Shopify · 2026</p>
+        <p class="job">Product page optimization</p>
+        <p>A cleaner gallery, the size guide next to the sizes, details that open and close, complete-the-look with one tap, and a handmade label on every piece made by hand.</p>
+        <dl>
+          <div><dt>72</dt><dd>pieces labelled as handmade, on the page and in the grid</dd></div>
+        </dl>
+        <a class="go" href="https://baru-swimwear.com" target="_blank" rel="noopener">baru-swimwear.com <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scr ghost"><div class="vp" style="position:relative;top:0"><img src="img/cs-baru-d.jpg" alt="" width="1200" height="750"></div></div>
+        <div class="scr phone solo"><div class="vp"><img src="img/cs-baru-m.jpg" alt="" width="520" height="3633" data-pan></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="c-alizz" style="--len:300vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>Alizz</h3>
+        <p class="what">Hair tools · Shopify · 2026</p>
+        <p class="job">Landing page design</p>
+        <p>Launch landings built inside their own theme, every block editable by their team. The A+500 Aura: one iron, three styles, told in big words and real hands.</p>
+        <dl>
+          <div><dt>2</dt><dd>A+500 landings live</dd></div>
+        </dl>
+        <a class="go" href="https://alizz.com.co/products/a-500-titanium-aurora" target="_blank" rel="noopener">alizz.com.co <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scr desk part"><div class="bar">alizz.com.co</div><div class="vp"><img src="img/cs-alizz-d.jpg" alt="" width="1200" height="5083" data-pan></div></div>
+        <div class="scr phone"><div class="vp"><img src="img/cs-alizz-m.jpg" alt="" width="520" height="6000" data-pan="1.1"></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case flip sage" id="c-sanna" style="--len:240vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>Sanna</h3>
+        <p class="what">Womenswear · Two Shopify stores · 2026</p>
+        <p class="job">Drops on two stores</p>
+        <p>Allure and The Gentlewoman, each drop with its own banner and collection, on the Colombian and the US store at the same time. Black Friday ran as eight scheduled campaigns.</p>
+        <dl>
+          <div><dt>8</dt><dd>scheduled Black Friday campaigns</dd></div>
+        </dl>
+        <a class="go" href="https://sannaofficial.com" target="_blank" rel="noopener">sannaofficial.com <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scr desk"><div class="bar">sannaofficial.com</div><div class="vp"><img src="img/cs-sanna-d.jpg" alt="" width="1200" height="2250" data-pan></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case dark" id="c-720" style="--len:230vh">
+    <div class="pin">
+      <div class="copy" data-r>
+        <h3>720</h3>
+        <p class="what">Streetwear · Shopify and Klaviyo · 2026</p>
+        <p class="job">UX/UI for 720</p>
+        <p>The store opens on film from the boxing gym, then straight into the shirts. The Klaviyo flows below are on this page too.</p>
+        <a class="go" href="https://720brand.com" target="_blank" rel="noopener">720brand.com <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scr desk"><div class="bar">720brand.com</div><div class="vp"><img src="img/cs-720-d.jpg" alt="" width="1200" height="1667" data-pan></div></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="mail" aria-labelledby="mail-h">
+  <div class="plate" data-r>
+    <div class="sq" id="sq">
+      <img class="on" src="img/720-cart1.jpg" alt="720 abandoned cart email" width="656" height="3609" loading="lazy">
+      <img src="img/720-winback1.jpg" alt="720 winback email" width="656" height="3609" loading="lazy">
+    </div>
   </div>
-
-  <!-- Bottom-left: project table -->
-  <div id="project-table">
-    <div class="work-row" data-idx="0" data-lat="6.2442° N" data-lng="75.5812° W">
-      <div class="wc wc-num">[001]</div>
-      <div class="wc wc-client">720</div>
-      <div class="wc wc-title">WEB DESIGN — FULL PACK</div>
-      <div class="wc wc-coord"><span class="coord-lat">6.2442&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">75.5812&deg; W</span></div>
+  <div class="txt">
+    <div class="tabs" role="tablist" aria-label="Emails" data-r>
+      <button role="tab" aria-selected="true">720, cart</button>
+      <button role="tab" aria-selected="false">720, winback</button>
     </div>
-    <div class="work-row" data-idx="1" data-lat="6.2442° N" data-lng="75.5812° W">
-      <div class="wc wc-num">[002]</div>
-      <div class="wc wc-client">BRUNA</div>
-      <div class="wc wc-title">WEB DESIGN — REDISEÑO WEB</div>
-      <div class="wc wc-coord"><span class="coord-lat">6.2442&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">75.5812&deg; W</span></div>
+    <div data-r style="--d:.08s">
+      <h2 id="mail-h">Every email, its own layout</h2>
+      <p>I write and build Klaviyo flows and campaigns as editorial pages, not templates. For 720, a welcome, an abandoned cart with a 15% nudge and a 60-day winback.</p>
     </div>
-    <div class="work-row" data-idx="2" data-lat="6.2442° N" data-lng="75.5812° W">
-      <div class="wc wc-num">[003]</div>
-      <div class="wc wc-client">AGUACOCO</div>
-      <div class="wc wc-title">WEB DESIGN — WEB MASTER</div>
-      <div class="wc wc-coord"><span class="coord-lat">6.2442&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">75.5812&deg; W</span></div>
-    </div>
-    <div class="work-row" data-idx="3" data-lat="4.7110° N" data-lng="74.0721° W">
-      <div class="wc wc-num">[004]</div>
-      <div class="wc wc-client">720</div>
-      <div class="wc wc-title">PHOTOGRAPHY</div>
-      <div class="wc wc-coord"><span class="coord-lat">4.7110&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">74.0721&deg; W</span></div>
-    </div>
-    <div class="work-row" data-idx="4" data-lat="6.2442° N" data-lng="75.5812° W">
-      <div class="wc wc-num">[005]</div>
-      <div class="wc wc-client">TRECE</div>
-      <div class="wc wc-title">PHOTOGRAPHY</div>
-      <div class="wc wc-coord"><span class="coord-lat">6.2442&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">75.5812&deg; W</span></div>
+    <div class="cells" data-r style="--d:.16s">
+      <a href="#work">See the stores <span aria-hidden="true">→</span></a>
+      <a href="mailto:marketing@nuevesietedos.com?subject=Email%20for%20my%20store">Ask about email <span aria-hidden="true">→</span></a>
     </div>
   </div>
+</section>
 
-  <!-- Center: thumbnail preview (shown on focused state) -->
-  <div id="thumb-wrap">
-    <a id="thumb-link" href="#" target="_self">
-      <img id="thumb-img" alt="">
-      <span class="bracket br-tl"></span>
-      <span class="bracket br-tr"></span>
-      <span class="bracket br-bl"></span>
-      <span class="bracket br-br"></span>
-    </a>
-    <div id="thumb-caption">View Project →</div>
+<section class="svc" id="services" aria-labelledby="svc-h">
+  <h2 id="svc-h" class="sec-h" data-r>Two things, done all the way</h2>
+  <ul>
+    <li data-r><span class="w">Shopify</span><span class="x">Store design and theme code, product pages and collections, drops and launches, sales and discounts, speed.</span></li>
+    <li data-r style="--d:.08s"><span class="w">Email</span><span class="x">Klaviyo from zero or from a mess: welcome, cart and winback flows, monthly campaigns, pop-ups and reports.</span></li>
+  </ul>
+</section>
+
+<section class="res" id="results" aria-labelledby="res-h">
+  <h2 id="res-h" class="sec-h" data-r>Results from 2026</h2>
+  <ul>
+    <li data-r style="--d:.00s"><b>34×</b><span>Bruna email ROAS in September</span></li>
+    <li data-r style="--d:.06s"><b>60.6%</b><span>Bruna early-access landing, visitors who signed up</span></li>
+    <li data-r style="--d:.12s"><b>+9.1%</b><span>Bruna Black Days orders against 2025</span></li>
+    <li data-r style="--d:.30s"><b>62</b><span>products in the Agua Coco Sundara drop, live on two stores</span></li>
+  </ul>
+</section>
+<section class="about" id="about" aria-labelledby="about-h">
+  <h2 id="about-h" class="sec-h" data-r>About</h2>
+  <div class="row">
+    <dl data-r>
+      <div><dt>Based in</dt><dd>Medellín, Colombia</dd></div>
+      <div><dt>Freelance for</dt><dd>4 years</dd></div>
+      <div><dt>Hours</dt><dd>GMT−5, same as New York in winter</dd></div>
+      <div><dt>Languages</dt><dd>Spanish and English</dd></div>
+    </dl>
+    <p class="lede" data-r style="--d:.08s">I'm Santiago Pérez and 972 Studio is me. I design and build Shopify stores and run the Klaviyo email behind them. Brands keep me because the store ends up looking like the brand and selling like a store.</p>
   </div>
+  <div class="row rec">
+    <div></div>
+    <div class="lists" data-r>
+        <h3>Stores and accounts I look after</h3>
+        <ul>
+          <li><span>Bruna</span><span>Lingerie</span></li>
+          <li><span>Agua Coco, Colombia</span><span>Swimwear</span></li>
+          <li><span>Agua Coco, international</span><span>Swimwear</span></li>
+          <li><span>Alizz</span><span>Hair tools</span></li>
+          <li><span>Marchesia</span><span>Womenswear</span></li>
+          <li><span>Sanna</span><span>Two stores</span></li>
+          <li><span>Diana Martelo</span><span>Fashion</span></li>
+          <li><span>Barú</span><span>Swimwear</span></li>
+          <li><span>720</span><span>Streetwear</span></li>
+        </ul>
+    </div>
+  </div>
+</section>
 
-  <div id="status">Loading…</div>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="sec-h" data-r>Contact</h2>
+  <div class="r" data-r>Hola.</div>
+  <div class="r mail-row" data-r><a href="mailto:marketing@nuevesietedos.com">marketing@nuevesietedos.com</a></div>
+  <div class="r" data-r><a href="https://instagram.com/972studio_" target="_blank" rel="noopener">@972studio_</a></div>
+  <div class="r clock" data-r><span><time id="t-med">—</time> in Medellín</span></div>
+  <div class="r clock" data-r><span><time id="t-you">—</time> <span id="t-you-l">where you are</span></span></div>
+  <div class="r go" data-r>Write to me <a class="sq" href="mailto:marketing@nuevesietedos.com?subject=Hola%20972" aria-label="Write an email to 972 Studio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
+</section>
+</main>
 
-  <!-- Bottom bar mount -->
-  <div id="bottom-bar-mount"></div>
+<footer>
+  <div class="cols">
+    <div><h2>Studio</h2><ul><li>Santiago Pérez</li><li>Medellín, Colombia</li></ul></div>
+    <div><h2>Pages</h2><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#results">Results</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h2>Elsewhere</h2><ul><li><a href="https://instagram.com/972studio_" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://santiagoperez720.github.io/972-portfolio/shopify/">Shopify portfolio</a></li></ul></div>
+    <div><h2>Write</h2><ul><li><a href="mailto:marketing@nuevesietedos.com">marketing@nuevesietedos.com</a></li></ul></div>
+  </div>
+  <div></div>
+  <div>
+    <svg class="wm" viewBox="0 0 1000 214" role="img" aria-label="972 Studio"><text x="-6" y="190" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="262" letter-spacing="-16" textLength="1004" lengthAdjust="spacingAndGlyphs">972 Studio</text></svg>
+    <div class="legal"><span>© 2026 Santiago Pérez</span><span>Tower drawn from a 3D model of Torre Coltejer</span></div>
+  </div>
+</footer>
 
-  <!-- Scripts -->
-  <script src="assets/js/nav.js"></script>
-  <script src="assets/js/bottom-bar.js"></script>
-  <script src="assets/vendor/three.min.js"></script>
-  <script>window.POINTCLOUD_MODE = 'interactive';</script>
-  <script src="assets/js/pointcloud.js"></script>
+<script>
+/* ---------- entrances ---------- */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('ready');
+  var els=document.querySelectorAll('[data-r]');
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* ---------- work: scroll-driven cases ---------- */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  var cases=[].slice.call(document.querySelectorAll('.case'));
+  var narrow=matchMedia('(max-width:900px)');
+  function clamp(v){return v<0?0:v>1?1:v}
+  function tick(){
+    var vh=innerHeight;
+    cases.forEach(function(c){
+      var r=c.getBoundingClientRect();
+      if(r.bottom<-vh||r.top>2*vh)return;
+      var p,inn;
+      if(narrow.matches){
+        var st=c.querySelector('.stage').getBoundingClientRect();
+        p=clamp((vh-st.top)/(vh+st.height));inn=1;
+      }else{
+        p=clamp(-r.top/(r.height-vh));
+        inn=clamp((vh-r.top)/(vh*.7));
+      }
+      c.style.setProperty('--in',inn.toFixed(3));
+      c.querySelectorAll('[data-pan]').forEach(function(img){
+        var vp=img.parentNode,k=parseFloat(img.getAttribute('data-pan'))||1;
+        var max=img.offsetHeight-vp.offsetHeight;if(max<0)max=0;
+        var e=clamp(p*k);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
+        img.style.transform='translate3d(0,'+(-max*e).toFixed(1)+'px,0)';
+      });
+      var f=c.querySelector('[data-fade]');
+      if(f){
+        var imgs=f.querySelectorAll('img'),n=imgs.length,i=Math.min(n-1,Math.floor(p*n*0.999));
+        imgs.forEach(function(m,k){m.classList.toggle('on',k===i);m.style.transform='scale('+(1+0.12*clamp(p*n-k)).toFixed(3)+')'});
+        c.querySelectorAll('[data-step]').forEach(function(s,k){s.style.color=k===i?'var(--green)':'';s.style.fontWeight=k===i?'700':'400'});
+      }
+    });
+  }
+  var q=false;function on(){if(!q){q=true;requestAnimationFrame(function(){q=false;tick()})}}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);
+  addEventListener('load',tick);tick();
+})();
+
+/* ---------- email tabs ---------- */
+(function(){
+  var tabs=document.querySelectorAll('.tabs button'),imgs=document.querySelectorAll('#sq img');
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});
+    imgs.forEach(function(m,k){m.classList.remove('on');if(k===i){void m.offsetWidth;m.classList.add('on')}});
+  })});
+})();
+
+/* ---------- clocks ---------- */
+(function(){
+  var med=document.getElementById('t-med'),you=document.getElementById('t-you'),lab=document.getElementById('t-you-l');
+  var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  var same=/Bogota/.test(tz);
+  var youTz=same?'America/New_York':undefined;
+  if(same)lab.textContent='in New York';
+  else if(tz){var city=tz.split('/').pop().replace(/_/g,' ');lab.textContent='in '+city}
+  function f(z){return new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:z})}
+  function tick(){med.textContent=f('America/Bogota');you.textContent=f(youTz)}
+  tick();setInterval(tick,15000);
+})();
+
+/* ---------- the tower ---------- */
+(function(){
+  var cv=document.getElementById('tower'),ctx=cv.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small=innerWidth<700;
+  var W,H,DPR,img,buf,N=0,P,L,S,start=performance.now();
+  var yaw=-0.6,vel=0,drag=null,visible=true,pitch=0.16;
+  var G=[0x37,0x47,0x15],C=[0xEF,0xF3,0xE1],Li=[0xCE,0xE5,0x49];
+  function size(){DPR=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(cv.clientWidth*DPR);H=cv.height=Math.round(cv.clientHeight*DPR);img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer)}
+  fetch('tower.txt').then(function(r){return r.text()}).then(function(t){var bs=atob(t.replace(/\s/g,'')),u=new Uint8Array(bs.length);for(var q=0;q<bs.length;q++)u[q]=bs.charCodeAt(q);var ab=u.buffer;
+    var a=new Int16Array(ab),n=a.length/4,step=small?2:1;N=Math.floor(n/step);
+    P=new Float32Array(N*3);L=new Float32Array(N);S=new Float32Array(N*3);
+    for(var j=0;j<N;j++){var i=j*step;
+      // model: z is up
+      P[j*3]=a[i*4]/32000;P[j*3+1]=-a[i*4+2]/32000;P[j*3+2]=a[i*4+1]/32000;L[j]=a[i*4+3]/255;
+      var r=1.6+Math.random()*1.4,t=Math.random()*6.283,u=Math.random()*2-1,q=Math.sqrt(1-u*u);
+      S[j*3]=r*q*Math.cos(t);S[j*3+1]=r*u;S[j*3+2]=r*q*Math.sin(t)}
+    size();loop();
+  }).catch(function(){});
+  addEventListener('resize',function(){if(N)size()});
+  new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:yaw};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var ny=drag.y+(e.clientX-drag.x)*0.008;vel=ny-yaw;yaw=ny});
+  function up(){drag=null}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.tabIndex=0;cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){yaw-=.15}else if(e.key==='ArrowRight'){yaw+=.15}});
+  function pack(c){return (255<<24)|(c[2]<<16)|(c[1]<<8)|c[0]}
+  var pal=[];for(var k=0;k<64;k++){var b=k/63,m=0.18+b*0.82,col=[0,1,2].map(function(z){return Math.round(G[z]+(C[z]-G[z])*m)});pal.push(pack(col))}
+  var limeP=pack(Li),bg=pack(G);
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!visible||!N)return;
+    now=now||performance.now();
+    var el=(now-start)/1000,asm=reduce?1:Math.min(1,el/2.2);
+    if(!drag&&!reduce){yaw+=0.0016+vel;vel*=0.94}
+    var sc=Math.min(1,scrollY/innerHeight);
+    var ry=yaw+sc*1.4,cy=Math.cos(ry),sy=Math.sin(ry),cp=Math.cos(pitch+sc*0.25),sp=Math.sin(pitch+sc*0.25);
+    buf.fill(bg);
+    var narrow=W<H;
+    var cx=narrow?W*0.66:W*0.7,cyy=H*(narrow?0.5:0.6-sc*0.1),fs=(narrow?H*0.27:H*0.74)*(1+sc*0.35),dist=3.1;
+    var px=DPR>1.2?2:1;
+    for(var j=0;j<N;j++){
+      var e=asm>=1?1:Math.max(0,Math.min(1,(asm*1.5-(P[j*3+1]+1)*0.25)));e=1-Math.pow(1-e,3);
+      var x=S[j*3]+(P[j*3]-S[j*3])*e,y=S[j*3+1]+(P[j*3+1]-S[j*3+1])*e,z=S[j*3+2]+(P[j*3+2]-S[j*3+2])*e;
+      var x1=x*cy-z*sy,z1=x*sy+z*cy;
+      var y2=y*cp-z1*sp,z2=y*sp+z1*cp;
+      var d=dist+z2;if(d<0.3)continue;
+      var X=(cx+x1/d*fs*2)|0,Y=(cyy+y2/d*fs*2)|0;
+      if(X<0||Y<0||X>=W-1||Y>=H-1)continue;
+      var lum=L[j]*(1.15-z2*0.35);var c=lum>1.05?limeP:pal[Math.max(0,Math.min(63,(lum*63)|0))];
+      var o=Y*W+X;buf[o]=c;if(px>1){buf[o+1]=c;buf[o+W]=c;buf[o+W+1]=c}
+    }
+    ctx.putImageData(img,0,0);
+  }
+})();
+</script>
 </body>
 </html>
