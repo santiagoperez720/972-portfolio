@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santiago Pérez — Shopify &amp; Klaviyo for fashion brands · 972 Studio</title>
+<meta name="description" content="Santiago Pérez, 972 Studio (Medellín, Colombia). Shopify design, conversion, merchandising and Klaviyo email for apparel, lingerie and swimwear brands.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root{
+  --cream:#ffffe1; --paper:#fbfaef; --green:#5c6651; --sage:#a9b09a; --coral:#ec5f4d; --ink:#141414;
+  --sans:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:var(--sans);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--sans);font-size:14px;letter-spacing:0;color:#55554c}
+.services .mono,.contact .mono,footer .mono{color:inherit}
+.services .mono{opacity:.8}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:10;background:rgba(251,250,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(20,20,20,.08)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
+header.top nav a{margin-left:22px;text-decoration:none}
+header.top nav a:hover{color:var(--coral)}
+.brand b{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none}
+
+/* hero */
+.hero{padding:88px 0 56px}
+.hero h1{font-size:clamp(40px,7.2vw,104px);line-height:.95;letter-spacing:-.035em;font-weight:700;margin:22px 0 0;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lede{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:48px;align-items:end}
+.hero .lede p{font-size:20px;margin:0;max-width:34em}
+.hero .facts{border-top:1px solid var(--ink)}
+.hero .facts div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(20,20,20,.15)}
+
+/* services strip */
+.services{background:var(--green);color:var(--cream);padding:64px 0}
+.services .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.services .col{padding:6px 28px 6px 0}
+.services .col+.col{padding-left:28px;border-left:1px solid rgba(255,255,225,.25)}
+.services h3{font-size:26px;letter-spacing:-.02em;margin:14px 0 12px;line-height:1.1}
+.services p{margin:0 0 10px;color:rgba(255,255,225,.86)}
+.services ul{margin:0;padding-left:18px;color:rgba(255,255,225,.86)}
+.services li{margin:4px 0}
+
+/* cases */
+.case{padding:96px 0 40px;border-bottom:1px solid rgba(20,20,20,.12)}
+.case-head{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start}
+.case h2{font-size:clamp(44px,6vw,84px);letter-spacing:-.04em;line-height:.9;margin:12px 0 0}
+.case .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.meta{font-size:15px;color:#55554c}
+.case .intro{font-size:19px;margin:6px 0 0}
+.case .links{margin-top:14px}
+.case .links a{font-size:15px;color:var(--green);margin-right:18px}
+.did{columns:2;column-gap:40px;margin:28px 0 0;padding:0;list-style:none}
+.did li{break-inside:avoid;padding:10px 0;border-top:1px solid rgba(20,20,20,.12);font-size:15.5px}
+.did li b{display:block;font-size:15.5px}
+
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:56px 0 0;border-top:2px solid var(--ink)}
+.numbers div{padding:20px 20px 18px 0}
+.numbers div+div{padding-left:20px;border-left:1px solid rgba(20,20,20,.15)}
+.numbers strong{display:block;font-size:clamp(34px,4vw,54px);letter-spacing:-.04em;line-height:1;color:var(--coral);font-weight:700}
+.numbers span{display:block;margin-top:10px;font-size:14px}
+.note{font-size:13px;color:#6b6b60;margin-top:14px}
+
+.shots{display:grid;gap:14px;margin-top:48px}
+.shots figure{margin:0}
+.shots img{width:100%;border-radius:4px;background:#eee}
+.shots figcaption{font-size:13px;color:#6b6b60;margin-top:8px}
+.s-bruna{grid-template-columns:2fr 1fr}
+.s-bruna .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-column:1/-1}
+.s-ac{grid-template-columns:2.3fr 1fr 1fr;align-items:start}
+.s-ac .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-column:1/-1}
+.s-720{grid-template-columns:repeat(6,1fr);align-items:start}
+.s-720 .wide{grid-column:span 3}
+.s-720 .tall{grid-column:span 1}
+.email-crop{height:520px;overflow:hidden;border-radius:4px;border:1px solid rgba(20,20,20,.1)}
+.email-crop img{border-radius:0}
+
+/* ia */
+.also{padding:80px 0;background:var(--cream)}
+.also .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px}
+.also h2{font-size:40px;letter-spacing:-.03em;margin:12px 0 0;line-height:1}
+
+/* how */
+.how{padding:96px 0}
+.how h2{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.035em;line-height:.95;margin:12px 0 40px;max-width:16ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps div{border-top:2px solid var(--green);padding-top:14px}
+.steps h4{margin:8px 0 8px;font-size:18px}
+.steps p{margin:0;font-size:15px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--cream);padding:96px 0 60px}
+.contact h2{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.04em;line-height:.92;margin:14px 0 36px;max-width:14ch}
+.contact a.big{font-size:clamp(22px,2.6vw,34px);color:var(--coral);text-decoration:none;border-bottom:2px solid var(--coral)}
+.contact .row{display:flex;flex-wrap:wrap;gap:40px;margin-top:48px;color:rgba(255,255,225,.75)}
+footer{background:var(--ink);color:rgba(255,255,225,.5);padding:0 0 36px}
+
+@media (max-width:860px){
+  .hero .lede,.case-head,.also .grid{grid-template-columns:1fr;gap:24px}
+  .services .grid{grid-template-columns:1fr}
+  .services .col,.services .col+.col{padding:22px 0;border-left:0;border-top:1px solid rgba(255,255,225,.25)}
+  .did{columns:1}
+  .numbers{grid-template-columns:1fr 1fr}
+  .numbers div:nth-child(3){padding-left:0;border-left:0}
+  .numbers div:nth-child(n+3){border-top:1px solid rgba(20,20,20,.15)}
+  .s-bruna{grid-template-columns:1fr}
+  .s-ac{grid-template-columns:1fr 1fr}
+  .s-ac>figure:first-child{grid-column:1/-1}
+  .s-bruna .cats,.s-ac .cats{grid-template-columns:1fr 1fr}
+  .s-720{grid-template-columns:1fr 1fr}
+  .s-720 .wide{grid-column:1/-1}
+  .s-720 .tall{grid-column:span 1}
+  .email-crop{height:380px}
+  .steps{grid-template-columns:1fr 1fr}
+  header.top nav a:not(:last-child){display:none}
+  .hero{padding-top:56px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap mono">
+    <span class="brand"><b>Santiago Pérez</b> &nbsp;/&nbsp; 972 Studio</span>
+    <nav><a href="#bruna">Work</a><a href="#how">Process</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="mono">Shopify · Klaviyo · Fashion ecommerce</div>
+    <h1>Fashion stores that look editorial and <em>actually sell.</em></h1>
+    <div class="lede">
+      <p>I'm Santiago Pérez, founder of 972 Studio in Medellín, Colombia. I design, build and run Shopify stores for apparel, lingerie and swimwear brands: the homepage, the collections, the email flows, and the month-by-month work after launch.</p>
+      <div class="facts mono">
+        <div><span>Based in</span><span>Medellín, Colombia (GMT-5)</span></div>
+        <div><span>Hours</span><span>Overlaps US Eastern</span></div>
+        <div><span>Stack</span><span>Shopify · Klaviyo · Meta Ads</span></div>
+        <div><span>Languages</span><span>English · Spanish</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap grid">
+    <div class="col">
+      <div class="mono">Conversion + email</div>
+      <h3>Turn steady traffic into orders.</h3>
+      <p>Homepage structure, navigation and email capture first, then the flows that recover revenue.</p>
+      <ul><li>Best sellers and product grid above the fold</li><li>Welcome offer on signup and pop-ups</li><li>Welcome, abandoned cart, browse and winback flows in Klaviyo</li><li>Monthly tests with a plain-language report</li></ul>
+    </div>
+    <div class="col">
+      <div class="mono">Editorial Shopify design</div>
+      <h3>A store that feels like the brand, not a template.</h3>
+      <p>Mobile-first layouts built around campaign photography, on a duplicate theme you review before it goes live.</p>
+      <ul><li>Homepage and collection redesigns</li><li>Campaign heroes, category banners, launch pages</li><li>Speed: compressed video and images</li><li>Theme sections the team can edit</li></ul>
+    </div>
+    <div class="col">
+      <div class="mono">Merchandising + CRO</div>
+      <h3>The right products in front of shoppers.</h3>
+      <p>Collection order, best-seller sorting and cross-sells driven by real order data, so the pieces you need to sell get seen.</p>
+      <ul><li>Collection cleanup and sorting</li><li>Best sellers ranked by orders</li><li>"Complete the look" and cross-sells</li><li>Drops, sales and outlet structure</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- BRUNA -->
+<article class="case" id="bruna">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="mono">Case 01 · Lingerie · Colombia</div>
+        <h2>Bruna</h2>
+        <div class="meta">Shopify web master · Klaviyo email · 2026–now</div>
+      </div>
+      <div>
+        <p class="intro">An established lingerie brand where I run the Shopify store and the Klaviyo program: homepage and collection updates, every launch and sale, and a monthly email calendar with flows and campaigns.</p>
+        <div class="links"><a href="https://brunalingerie.com" target="_blank" rel="noopener">brunalingerie.com ↗</a></div>
+      </div>
+    </div>
+    <ul class="did">
+      <li><b>Homepage and product page UX</b>Reworked typography, banners, newsletter block, footer and product page.</li>
+      <li><b>Klaviyo flows</b>Welcome, abandoned cart, browse abandonment, back in stock and post-purchase, monitored monthly.</li>
+      <li><b>94 campaigns, Jan–Nov 2026</b>Planned, written, designed and sent around drops, restocks and sales.</li>
+      <li><b>Sale events with landing pages</b>Early-access registration pages and pop-ups for Black Days (June and November).</li>
+      <li><b>Outlet and collections</b>Tag-based outlet, Sale collection and best-seller ordering for corsets.</li>
+      <li><b>Quarterly reporting</b>Email revenue, flow performance and what to change next.</li>
+    </ul>
+    <div class="numbers">
+      <div><strong>2.4×</strong><span>email revenue, July → September 2026</span></div>
+      <div><strong>60.6%</strong><span>of landing visitors registered for the June Black Days early access</span></div>
+      <div><strong>+88%</strong><span>sales that weekend vs. the weekend before</span></div>
+      <div><strong>+62.7%</strong><span>online sales Jan–Aug 2026 vs. 2025</span></div>
+    </div>
+    <div class="numbers" style="margin-top:0;border-top:1px solid rgba(20,20,20,.15)">
+      <div><strong>34×</strong><span>email revenue vs. Klaviyo cost, September 2026</span></div>
+      <div><strong>4.55%</strong><span>click rate on the welcome flow (34.7% open)</span></div>
+      <div><strong>2.1×</strong><span>sales per send for campaigns with an offer vs. without</span></div>
+      <div><strong>946</strong><span>orders during November Black Days, +9.1% vs. 2025</span></div>
+    </div>
+    <p class="note">Figures from Klaviyo and Shopify reports, 2026. Online growth is the brand's result with web + email as part of it.</p>
+    <div class="shots s-bruna">
+      <figure><img src="img/bruna-hero.jpg" alt="Bruna homepage campaign hero" loading="lazy"><figcaption>Homepage campaign hero · desktop</figcaption></figure>
+      <figure><img src="img/bruna-hero-m.jpg" alt="Bruna homepage hero on mobile" loading="lazy" style="max-height:620px;object-fit:cover"><figcaption>Same hero · mobile crop</figcaption></figure>
+      <div class="cats">
+        <figure><img src="img/bruna-cat-sets.jpg" alt="Sets category tile" loading="lazy"></figure>
+        <figure><img src="img/bruna-cat-corsets.jpg" alt="Corsets category tile" loading="lazy"></figure>
+        <figure><img src="img/bruna-cat-lenceria.jpg" alt="Lingerie category tile" loading="lazy"></figure>
+        <figure><img src="img/bruna-cat-newfavs.jpg" alt="New favorites category tile" loading="lazy"></figure>
+      </div>
+      <figure style="grid-column:1/-1"><img src="img/bruna-web.jpg" alt="Bruna Looks by Bruna section" loading="lazy"><figcaption>"Looks by Bruna" shoppable section</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<!-- AGUA COCO -->
+<article class="case" id="aguacoco">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="mono">Case 02 · Swimwear · Colombia + international</div>
+        <h2>Agua&nbsp;Coco</h2>
+        <div class="meta">Two Shopify stores · Merchandising · Launches</div>
+      </div>
+      <div>
+        <p class="intro">A swimwear brand with two Shopify stores, one in Colombian pesos and one in US dollars. I keep both catalogs aligned, launch every collection and order products by what actually sells.</p>
+        <div class="links"><a href="https://aguacoco.com.co" target="_blank" rel="noopener">aguacoco.com.co ↗</a><a href="https://aguacoco.net" target="_blank" rel="noopener">aguacoco.net ↗</a></div>
+      </div>
+    </div>
+    <ul class="did">
+      <li><b>Collection cleanup</b>National store from 161 to 140 collections; international store from 113 to 34, so shoppers stop landing on empty or duplicate pages.</li>
+      <li><b>Best sellers ranked by orders</b>Re-ordered the Best Sellers collection using 358 orders of the Bianco Mare drop: top 12 pieces first.</li>
+      <li><b>"Complete the look"</b>Fixed the cross-sell block across 34 products (33 now pairing correctly).</li>
+      <li><b>Drop launches</b>Sundara: 62 products live on both stores, with category banners and a launch pop-up.</li>
+      <li><b>Abandoned cart rebuilt</b>Replaced a Klaviyo flow that was not rendering with a new version, live since October 2026.</li>
+      <li><b>New pages</b>Collabs page, a hidden early-access landing and Black Friday sale structure.</li>
+    </ul>
+    <div class="shots s-ac">
+      <figure><img src="img/aguacoco-web.jpg" alt="Agua Coco homepage with mega menu" loading="lazy"><figcaption>Homepage and navigation · desktop</figcaption></figure>
+      <figure><img src="img/ac-m-home.jpg" alt="Agua Coco homepage on mobile" loading="lazy"><figcaption>Sundara launch · mobile home</figcaption></figure>
+      <figure><img src="img/ac-m-collection.jpg" alt="Sundara collection on mobile" loading="lazy"><figcaption>Sundara collection · mobile</figcaption></figure>
+      <div class="cats">
+        <figure><img src="img/ac-cat-1.jpg" alt="Category banner" loading="lazy"></figure>
+        <figure><img src="img/ac-cat-2.jpg" alt="Category banner" loading="lazy"></figure>
+        <figure><img src="img/ac-cat-4.jpg" alt="Category banner" loading="lazy"></figure>
+        <figure><img src="img/ac-cat-7.jpg" alt="Category banner" loading="lazy"></figure>
+      </div>
+      <figure style="grid-column:1/-1"><img src="img/ac-popup-d.jpg" alt="Sundara launch pop-up on desktop" loading="lazy"><figcaption>Sundara launch · email capture with welcome offer</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<!-- 720 -->
+<article class="case" id="seventwenty">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="mono">Case 03 · Streetwear · My own brand</div>
+        <h2>720</h2>
+        <div class="meta">Conversion audit · Speed · Klaviyo flows</div>
+      </div>
+      <div>
+        <p class="intro">My own streetwear label, and the place where I test ideas before taking them to clients. Traffic was arriving but almost nobody bought, so I started with an audit and fixed the biggest leaks first.</p>
+        <div class="links"><a href="https://720brand.com" target="_blank" rel="noopener">720brand.com ↗</a></div>
+      </div>
+    </div>
+    <ul class="did">
+      <li><b>The diagnosis</b>0.12% conversion; only 13.8% of checkouts were paid; one landing page had 6,456 sessions and zero sales.</li>
+      <li><b>Free shipping that sells</b>One clear free-shipping threshold and a progress bar in the cart drawer.</li>
+      <li><b>Speed</b>Homepage video from 41.7 MB to 3.8 MB; sold-out products moved to the end of collections.</li>
+      <li><b>Editorial Klaviyo flows</b>Welcome, abandoned cart with a 15% incentive and a 60-day winback, each email designed like a poster.</li>
+    </ul>
+    <p class="note">After-change results are still being measured; shown here as process, not as a result claim.</p>
+    <div class="shots s-720">
+      <figure class="wide"><img src="img/720-web.jpg" alt="720 collection page" loading="lazy"><figcaption>Collection launch · desktop</figcaption></figure>
+      <figure class="tall"><img src="img/720-m-home.jpg" alt="720 mobile homepage" loading="lazy"><figcaption>Mobile home</figcaption></figure>
+      <figure class="tall"><img src="img/720-m-cart.jpg" alt="720 cart drawer with free shipping progress bar" loading="lazy"><figcaption>Cart + shipping bar</figcaption></figure>
+      <figure class="tall"><img src="img/720-m-best.jpg" alt="720 best sellers on mobile" loading="lazy"><figcaption>Best sellers</figcaption></figure>
+      <figure class="tall"><div class="email-crop"><img src="img/720-cart1.jpg" alt="Abandoned cart email 1" loading="lazy"></div><figcaption>Cart email 1</figcaption></figure>
+      <figure class="tall"><div class="email-crop"><img src="img/720-cart2.jpg" alt="Abandoned cart email 2" loading="lazy"></div><figcaption>Cart email 2</figcaption></figure>
+      <figure class="tall"><div class="email-crop"><img src="img/720-winback1.jpg" alt="Winback email" loading="lazy"></div><figcaption>Winback email</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<!-- IA THE LABEL -->
+<section class="also">
+  <div class="wrap grid">
+    <div>
+      <div class="mono">Also · Womenswear · Paid social + email</div>
+      <h2>Ia The Label</h2>
+      <div class="links" style="margin-top:14px"><a class="mono" style="color:var(--green)" href="https://iathelabel.com" target="_blank" rel="noopener">iathelabel.com ↗</a></div>
+    </div>
+    <div>
+      <p style="font-size:18px;margin-top:6px">Monthly marketing plan, Meta Ads and Klaviyo campaigns for a womenswear label (I don't manage their website). Useful if you want one person who sees ads, email and the store together.</p>
+      <div class="numbers" style="grid-template-columns:repeat(3,1fr);margin-top:24px">
+        <div><strong>104%</strong><span>of the October 2026 sales target, +18% vs. September</span></div>
+        <div><strong>7.2×</strong><span>Meta Ads ROAS, October 2026</span></div>
+        <div><strong>~12×</strong><span>email return, Sep–Dec 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="mono">How I work</div>
+    <h2>Every change explained, nothing published without you.</h2>
+    <div class="steps">
+      <div><span class="mono">Week 1</span><h4>Audit</h4><p>Analytics, checkout funnel, homepage, collections and Klaviyo account. You get a short list ranked by impact.</p></div>
+      <div><span class="mono">Weeks 1–3</span><h4>Setup</h4><p>Theme changes on a duplicate theme you review and publish. Email capture and core flows go live.</p></div>
+      <div><span class="mono">Monthly</span><h4>Improve</h4><p>Merchandising, cross-sells, reviews and tests. One change at a time so we know what moved the number.</p></div>
+      <div><span class="mono">Monthly</span><h4>Report</h4><p>A plain-language report: what changed, what it did, what's next. Tracking for TikTok and Meta traffic included.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="mono">Contact</div>
+    <h2>Let's make the store do more of the selling.</h2>
+    <a class="big" href="mailto:marketing@nuevesietedos.com">marketing@nuevesietedos.com</a>
+    <div class="row mono">
+      <span>Santiago Pérez · 972 Studio</span>
+      <a href="https://www.instagram.com/972studio_/" target="_blank" rel="noopener">Instagram @972studio_</a>
+      <a href="../index.html">Full portfolio (design + photography)</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap mono">© 2026 972 Studio · Medellín, Colombia</div></footer>
+</body>
+</html>
